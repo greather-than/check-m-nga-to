@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy GF Day 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Poppins:wght@400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-deep:#5B1F3A;
+    --pink:#D14D72;
+    --pink-light:#FFB6C1;
+    --blush:#FFE3EC;
+    --gold:#FFD3A5;
+    --cream:#FFF8F3;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:linear-gradient(180deg,#3A1030 0%,#7A2748 50%,#D14D72 100%);
+    font-family:'Poppins',sans-serif;
+    color:var(--cream);
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  .hearts{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+  }
+  .heart{
+    position:absolute;
+    font-size:18px;
+    opacity:.5;
+    animation:floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(110vh) rotate(0deg); opacity:0;}
+    10%{opacity:.6;}
+    90%{opacity:.6;}
+    100%{ transform:translateY(-10vh) rotate(360deg); opacity:0;}
+  }
+
+  .wrap{
+    max-width:640px;
+    margin:0 auto;
+    padding:60px 24px 100px;
+    position:relative;
+    z-index:1;
+    text-align:center;
+  }
+
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.25);
+    padding:6px 18px;
+    border-radius:999px;
+    font-size:13px;
+    letter-spacing:.5px;
+    margin-bottom:24px;
+  }
+
+  h1{
+    font-family:'Dancing Script',cursive;
+    font-weight:700;
+    font-size:clamp(38px,9vw,64px);
+    line-height:1.1;
+    margin:0 0 10px;
+    color:var(--gold);
+    text-shadow:0 2px 12px rgba(0,0,0,0.25);
+  }
+  .sub{
+    font-size:16.5px;
+    opacity:.9;
+    margin:0 auto 40px;
+    max-width:460px;
+    line-height:1.6;
+  }
+
+  .envelope-scene{
+    position:relative;
+    width:220px;
+    height:150px;
+    margin:0 auto 40px;
+    cursor:pointer;
+  }
+  .envelope-body{
+    position:absolute;
+    inset:0;
+    background:var(--blush);
+    border-radius:10px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.35);
+  }
+  .envelope-flap{
+    position:absolute;
+    top:0; left:0; width:100%; height:78px;
+    background:var(--pink);
+    clip-path:polygon(0 0, 100% 0, 50% 85%);
+    border-radius:10px 10px 0 0;
+    transform-origin:top;
+    transition:transform .6s ease;
+    z-index:3;
+  }
+  .envelope-scene.open .envelope-flap{
+    transform:rotateX(180deg);
+  }
+  .envelope-heart{
+    position:absolute;
+    top:60px; left:50%;
+    transform:translateX(-50%);
+    font-size:26px;
+    z-index:2;
+    animation:beat 1.4s infinite ease-in-out;
+  }
+  @keyframes beat{
+    0%,100%{transform:translateX(-50%) scale(1);}
+    50%{transform:translateX(-50%) scale(1.15);}
+  }
+  .tap-hint{
+    font-size:13px;
+    opacity:.75;
+    margin-top:10px;
+  }
+
+  .card{
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:20px;
+    padding:26px 22px;
+    margin:0 0 20px;
+    text-align:left;
+    backdrop-filter:blur(6px);
+    display:none;
+  }
+  .card.visible{ display:block; animation:fadeUp .5s ease; }
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .card h3{
+    font-family:'Baloo 2',sans-serif;
+    margin:0 0 8px;
+    font-size:18px;
+    color:var(--gold);
+  }
+  .card p{margin:0; font-size:14.5px; line-height:1.65; opacity:.92;}
+
+  .reasons{
+    display:none;
+  }
+  .reasons.visible{ display:block; }
+
+  .reason-list{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-bottom:24px;
+  }
+
+  button, .pill-btn{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:16.5px;
+    padding:14px 28px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    background:var(--gold);
+    color:var(--pink-deep);
+    box-shadow:0 6px 0 #C98A4E;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  button:active{
+    transform:translateY(4px);
+    box-shadow:0 2px 0 #C98A4E;
+  }
+
+  .final-section{ display:none; }
+  .final-section.visible{ display:block; animation:fadeUp .6s ease; }
+  .final-note{
+    font-size:17px;
+    line-height:1.8;
+    margin:6px 0 4px;
+  }
+  .signature{
+    margin-top:22px;
+    font-family:'Dancing Script',cursive;
+    font-size:26px;
+    color:var(--gold);
+  }
+
+  .love-meter{
+    margin:26px 0;
+    text-align:left;
+  }
+  .love-meter .label{
+    font-size:13px;
+    opacity:.8;
+    margin-bottom:6px;
+  }
+  .bar{
+    width:100%;
+    height:16px;
+    background:rgba(255,255,255,0.15);
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .bar-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--pink-light),var(--gold));
+    border-radius:999px;
+    transition:width 2s ease;
+  }
+  .bar-value{
+    text-align:right;
+    font-size:12px;
+    margin-top:4px;
+    opacity:.8;
+  }
+
+  .tiny{
+    font-size:12.5px;
+    opacity:.65;
+    margin-top:44px;
+  }
+
+  .confetti-heart{
+    position:fixed; top:-10px;
+    font-size:16px;
+    z-index:5;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{ transform:translateY(110vh) rotate(360deg); opacity:0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="bgHearts"></div>
+
+<div class="wrap">
+  <div class="badge">Happy Girlfriend's Day - kahit hinde pa kita gf?!?!</div>
+  <h1>Para sa'yo, Ella.</h1>
+  <p class="sub">Tignan mo na lang mga pinagsasabe ko dito HAHAHAHAHAHA.</p>
+
+  <div class="envelope-scene" id="envelope" onclick="openEnvelope()">
+    <div class="envelope-flap"></div>
+    <div class="envelope-body"></div>
+    <div class="envelope-heart">💌</div>
+  </div>
+  <div class="tap-hint" id="tapHint">pinipindot 'yang envelope, hinde tinititigan</div>
+
+  <div class="reasons" id="reasons">
+    <div class="reason-list">
+      <div class="card visible">
+        <p>One week pa lang tayo magkausap pero sobrang nahulog na talaga ako sa'yo. I know we're still in the talking stage pero gusto ko lang malaman mo that you already make me so happy. Sana soon, maging tayo na. For now, I'm just grateful na nakilala kita</p>
+      </div>
+    </div>
+
+    <div class="love-meter">
+      <div class="label">Love-o-meter</div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <div class="bar-value" id="barValue">calculating...</div>
+    </div>
+
+    <button onclick="revealFinal()">Eto ren, pindutin mo 'to, teh</button>
+  </div>
+
+  <div class="final-section" id="finalSection">
+    <div class="card visible" style="text-align:center;">
+      <div class="final-note" style="text-align:left;">
+        <p style="margin:0 0 18px; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:19px; color:var(--gold);">Happy Girlfriend's Day! 🌸</p>
+        <p style="margin:0 0 18px;">Alam mo, funny isipin na one week pa lang tayo magkausap pero parang ang tagal ko nang kilala 'yung puso mo. Sobrang nahulog na talaga ako sa'yo, and I hope that's okay to say.</p>
+        <p style="margin:0 0 18px;">We're still in our talking stage, and I get that pero gusto ko lang malaman mo that I'm here, I'm not going anywhere, and I'm enjoying every single moment of getting to know you. From our random kwentuhan to those little things I learn about you everyday, lahat 'yun naging favorite part na ng araw ko.</p>
+        <p style="margin:0 0 18px;">I don't want to rush us. Gusto ko lang i-celebrate 'tong day na 'to by saying I'm really glad you exist, and I'm even happier na somehow, our paths crossed. Sana soon, I can call you mine officially pero for now, I'm just grateful na I have you in my life, even in this stage.</p>
+        <p style="margin:0;">Thank you for being you. You make my heart sobrang happy without even trying. </p>
+      </div>
+      <div class="signature">— ikaw lang 4vah</div>
+    </div>
+    <button onclick="confettiBurst()">Pinipindot ren 'to ha</button>
+  </div>
+
+  <div class="tiny">baka kiligin ka ha, gagi 'wwag HAHAHAHAHA</div>
+</div>
+
+<script>
+  const bg = document.getElementById('bgHearts');
+  const symbols = ['💗','💕','💖','💓','💞'];
+  for(let i=0;i<26;i++){
+    const h = document.createElement('div');
+    h.className='heart';
+    h.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    h.style.left = Math.random()*100+'%';
+    h.style.animationDuration = (6+Math.random()*8)+'s';
+    h.style.animationDelay = (Math.random()*8)+'s';
+    h.style.fontSize = (14+Math.random()*16)+'px';
+    bg.appendChild(h);
+  }
+
+  function openEnvelope(){
+    const env = document.getElementById('envelope');
+    if(env.classList.contains('open')) return;
+    env.classList.add('open');
+    document.getElementById('tapHint').style.opacity = '0';
+    setTimeout(()=>{
+      document.getElementById('reasons').classList.add('visible');
+      animateBar();
+    }, 500);
+  }
+
+  function animateBar(){
+    setTimeout(()=>{
+      document.getElementById('barFill').style.width = '100%';
+      document.getElementById('barValue').textContent = '∞ / 100 — off the charts';
+    }, 300);
+  }
+
+  function revealFinal(){
+    document.getElementById('finalSection').classList.add('visible');
+  }
+
+  function confettiBurst(){
+    const hearts = ['💗','💕','💖','💓','💞','✨'];
+    for(let i=0;i<50;i++){
+      const c = document.createElement('div');
+      c.className='confetti-heart';
+      c.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+      c.style.left = Math.random()*100+'vw';
+      c.style.animationDuration = (2+Math.random()*2)+'s';
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 4000);
+    }
+  }
+</script>
+
+</body>
+</html>
